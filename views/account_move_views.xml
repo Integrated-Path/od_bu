@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_move_form_inherit_readonly" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.readonly</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- مثال: تقييد زر معيّن على مجموعة الفوترة العادية فقط -->
+            <xpath expr="//button[@name='action_post']" position="attributes">
+                <attribute name="groups">account.group_account_invoice</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

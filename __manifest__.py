@@ -9,6 +9,10 @@
     'data': [
         'security/contacts_menu_security.xml',
         'security/security_archive.xml',
+        'security/ir.model.access.csv',
+        'security/invoicing_readonly_security.xml',
+        'views/account_move_views.xml',
+
 
 
     ],
