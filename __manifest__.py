@@ -7,15 +7,12 @@
     'author': 'Odoo Decoder',
     'depends': ['base', 'contacts', 'helpdesk'],
     'data': [
-        'security/contacts_menu_security.xml',
-        'security/security_archive.xml',
-        'security/ir.model.access.csv',
-        'security/invoicing_readonly_security.xml',
-        'views/account_move_views.xml',
-
-
-
-    ],
+    'security/contacts_menu_security.xml',
+    'security/security_archive.xml',
+    'security/invoicing_readonly_security.xml',
+    'security/ir.model.access.csv',
+    'views/account_move_views.xml',
+],
     'installable': True,
     'application': False,
     'license': 'LGPL-3',
