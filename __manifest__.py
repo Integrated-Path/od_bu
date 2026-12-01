@@ -5,7 +5,7 @@
     'category': 'Customizations',
     'summary': 'Contacts menu visibility restriction and custom security controls',
     'author': 'Odoo Decoder',
-    'depends': ['base', 'contacts', 'helpdesk'],
+    'depends': ['base', 'contacts', 'helpdesk', 'account'],
     'data': [
     'security/contacts_menu_security.xml',
     'security/security_archive.xml',

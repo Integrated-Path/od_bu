@@ -1,10 +1,19 @@
-<record id="rule_account_move_readonly_strict" model="ir.rule">
-    <field name="name">Invoicing Read-Only: Strict No Edit/Delete</field>
-    <field name="model_id" ref="account.model_account_move"/>
-    <field name="groups" eval="[(4, ref('your_module.group_invoicing_readonly'))]"/>
-    <field name="domain_force">[(1, '=', 1)]</field>
-    <field name="perm_read" eval="True"/>
-    <field name="perm_write" eval="False"/>
-    <field name="perm_create" eval="False"/>
-    <field name="perm_unlink" eval="False"/>
-</record>
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_invoicing_readonly" model="res.groups">
+        <field name="name">Invoicing Read-Only</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_readonly'))]"/>
+    </record>
+
+    <record id="rule_account_move_readonly_strict" model="ir.rule">
+        <field name="name">Invoicing Read-Only: Strict No Edit/Delete</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="groups" eval="[(4, ref('group_invoicing_readonly'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
