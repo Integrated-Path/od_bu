@@ -14,9 +14,32 @@ class ArchiveAccessMixin(models.AbstractModel):
                     % self._description
                 )
 
+    def _log_archive_change(self, active_value):
+        if self.env.su:
+            return
+        user_name = self.env.user.name
+        if active_value is False:
+            body = _("Record archived by <b>%s</b>.") % user_name
+        elif active_value is True:
+            body = _("Record unarchived by <b>%s</b>.") % user_name
+        else:
+            return
+
+        for record in self:
+            if hasattr(record, "message_post"):
+                record.message_post(
+                    body=body,
+                    subtype_xmlid="mail.mt_note",
+                )
+
     def write(self, vals):
+        has_active = "active" in vals
+        active_val = vals.get("active") if has_active else None
         self._check_archive_permission(vals)
-        return super().write(vals)
+        res = super().write(vals)
+        if has_active and res:
+            self._log_archive_change(active_val)
+        return res
 
 
 class ResPartner(models.Model):
