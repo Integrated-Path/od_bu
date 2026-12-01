@@ -1,3 +1,4 @@
+from markupsafe import Markup
 from odoo import _, models
 from odoo.exceptions import AccessError
 
@@ -19,9 +20,9 @@ class ArchiveAccessMixin(models.AbstractModel):
             return
         user_name = self.env.user.name
         if active_value is False:
-            body = _("Record archived by <b>%s</b>.") % user_name
+            body = Markup(_("Record archived by <b>%s</b>.")) % user_name
         elif active_value is True:
-            body = _("Record unarchived by <b>%s</b>.") % user_name
+            body = Markup(_("Record unarchived by <b>%s</b>.")) % user_name
         else:
             return
 
